@@ -18,4 +18,8 @@ Bienvenue sur le dépôt du site web de **PRESTISERVICE SARL**, leader multi-ser
 ├── admin.php           # Tableau de bord de gestion des messages
 ├── README.md           # Documentation du projet
 └── sql/
+<<<<<<< HEAD
     └── database.sql    # Schéma de la base de données
+=======
+    └── database.sql    # Schéma de la base de données
+>>>>>>> ef04704d76309575e786eed61927d1791dae6b7e
