@@ -1,0 +1,44 @@
+// page.js (Ceci est un Server Component par défaut dans Next.js)
+import { db } from './lib/db'; // Votre connexion DB
+
+export default async function ServicesPage() {
+  // Récupération des données directement sur le serveur
+  const services = await db.service.findMany();
+
+  return (
+    <section>
+      <h1>Nos Services Professionnels</h1>
+      <div className="grid">
+        {services.map((service) => (
+          <div key={service.id} className="card">
+            <h3>{service.titre}</h3>
+            <p>{service.description}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+'use client'; // Indique que ce code s'exécute sur le navigateur
+
+import { useState } from 'react';
+
+export default function SearchBar({ allServices }) {
+  const [filter, setFilter] = useState('');
+
+  const filtered = allServices.filter(s => 
+    s.titre.toLowerCase().includes(filter.toLowerCase())
+  );
+
+  return (
+    <div>
+      <input 
+        type="text" 
+        onChange={(e) => setFilter(e.target.value)} 
+        placeholder="Rechercher un service..." 
+      />
+      {/* Affichage des résultats filtrés */}
+    </div>
+  );
+}
